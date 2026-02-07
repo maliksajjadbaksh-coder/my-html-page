@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angel 💕</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(180deg, #ffb6c1, #ffc0cb);
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+#secondPage, #birthdayPage, #finalPage {
+  display: none;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  background: #ff69b4;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.glow {
+  font-size: 3rem;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+  to { text-shadow: 0 0 25px #fff, 0 0 45px #ff1493; }
+}
+
+/* SLIDESHOW */
+.slideshow {
+  width: 300px;
+  height: 400px;
+  margin-top: 20px;
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 30px rgba(255,255,255,0.5);
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* FALLING ICONS */
+.fall {
+  position: absolute;
+  top: -50px;
+  font-size: 30px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* FLOATING WISHES */
+.float-text {
+  position: absolute;
+  white-space: nowrap;
+  animation: drift linear;
+  opacity: 0.95;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); opacity: 0; }
+  to { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/6q9s4n.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="firstPage" class="page">
+  <h1>Finally it’s here 💖</h1>
+  <button onclick="openSurprise()">Open 🎁</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="secondPage" class="page">
+  <h1 class="glow">Angel 💕</h1>
+
+  <div class="slideshow">
+    <div class="slide"><img src="img1.jpg.jpeg"></div>
+    <div class="slide"><img src="img2.jpg.jpeg"></div>
+    <div class="slide"><img src="img3.jpg.jpeg"></div>
+    <div class="slide"><img src="img4.jpg.jpeg"></div>
+    <div class="slide"><img src="img5.jpg.jpeg"></div>
+  </div>
+
+  <button onclick="nextClick()">Next ➡️</button>
+</div>
+
+<!-- BIRTHDAY PAGE -->
+<div id="birthdayPage" class="page">
+  <h1 class="glow">Happy Happy Birthday Angel 🎂💖</h1>
+
+  <p style="max-width:700px;font-size:18px;line-height:1.6;margin-top:20px;">
+    I was soo lucky to have you in my life.  
+    You had become one of the special parts of my life.
+    <br><br>
+    Happiest birthday 💖 always keep smiling —  
+    your smile means a lot to me.  
+    <br><br>
+    I love you 💕
+  </p>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="finalPage" class="page">
+  <h1 class="glow">Happy Happy Birthday Angel 🎂💖</h1>
+  <h2>Forever & Always</h2>
+</div>
+
+<script>
+let slides, current = 0;
+
+/* OPEN */
+function openSurprise() {
+  firstPage.style.display = "none";
+  secondPage.style.display = "flex";
+  music.play();
+  falling();
+  startSlideshow();
+}
+
+/* 1-SECOND SLIDESHOW LOOP */
+function startSlideshow() {
+  slides = document.querySelectorAll(".slide");
+
+  slides.forEach((s, i) => {
+    s.style.transform = `translateX(${i === 0 ? 0 : 100}%)`;
+  });
+
+  setInterval(() => {
+    slides[current].style.transform = "translateX(-100%)";
+    let next = (current + 1) % slides.length;
+    slides[next].style.transform = "translateX(0)";
+    current = next;
+  }, 1000);
+}
+
+/* NEXT */
+function nextClick() {
+  secondPage.style.display = "none";
+  birthdayPage.style.display = "flex";
+  birthdayWishes();      // START IMMEDIATELY
+  setTimeout(showFinal, 18000);
+}
+
+/* FINAL */
+function showFinal() {
+  birthdayPage.style.display = "none";
+  finalPage.style.display = "flex";
+}
+
+/* FALLING ICONS */
+function falling() {
+  const icons = ["❤️","💕","🧸","✨","🎀"];
+  setInterval(() => {
+    let f = document.createElement("div");
+    f.className = "fall";
+    f.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+    f.style.left = Math.random()*100 + "vw";
+    f.style.animationDuration = (3 + Math.random()*4) + "s";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 8000);
+  }, 250);
+}
+
+/* WISHES — START INSTANTLY */
+function birthdayWishes() {
+  const wishes = [
+    "Happy Happy Birthday Angel 🎂💖",
+    "I was so lucky to have you in my life 💕",
+    "You are a special part of my life ✨",
+    "Always keep smiling 😊",
+    "Your smile means a lot to me 💖",
+    "I love you 💕",
+    "Forever & Always 💞",
+    "My Angel 😇",
+    "You mean the world to me 🌍"
+  ];
+
+  function spawnBurst() {
+    const burst = 8 + Math.floor(Math.random() * 6);
+
+    for (let i = 0; i < burst; i++) {
+      let t = document.createElement("div");
+      t.className = "float-text";
+      t.innerHTML = wishes[Math.floor(Math.random()*wishes.length)];
+
+      t.style.left = Math.random() * 90 + "vw";
+      t.style.top = Math.random() * 90 + "vh";
+
+      t.style.setProperty("--dx", (Math.random()*200 - 100) + "px");
+      t.style.setProperty("--dy", (Math.random()*200 - 100) + "px");
+
+      t.style.fontSize = (14 + Math.random()*18) + "px";
+      t.style.animationDuration = (5 + Math.random()*5) + "s";
+
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 10000);
+    }
+  }
+
+  // 🔥 INSTANT burst
+  spawnBurst();
+
+  // 🔁 Continuous bursts
+  setInterval(spawnBurst, 400);
+}
+</script>
+
+</body>
+</html>
